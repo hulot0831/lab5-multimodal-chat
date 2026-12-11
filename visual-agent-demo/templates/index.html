@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qwen3-VL 多模态交互系统</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div>
+                <h1>Qwen3-VL 多模态交互</h1>
+                <p class="subtitle">图片理解 · 语音输入 · 文本对话</p>
+            </div>
+            <div id="service-status" class="status status-unknown">检查服务中…</div>
+        </header>
+
+        <section class="card">
+            <h2>1. 选择图片</h2>
+            <div class="upload-area">
+                <label class="file-label" for="image-upload">选择图片（JPG/PNG，≤10MB）</label>
+                <input type="file" id="image-upload" accept="image/jpeg,image/png">
+                <span id="file-name" class="file-name">未选择文件</span>
+            </div>
+            <div class="row">
+                <label for="image-size">图片尺寸：</label>
+                <select id="image-size">
+                    <option value="tiny">tiny（250×250）</option>
+                    <option value="small">small（512×512）</option>
+                    <option value="medium" selected>medium（768×768）</option>
+                    <option value="large">large（1024×1024）</option>
+                </select>
+            </div>
+            <div class="preview-wrap">
+                <img id="preview" class="preview-img" alt="图片预览" hidden>
+                <p id="preview-hint" class="hint">上传后在此预览图片</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>2. 语音输入</h2>
+            <div class="voice-area">
+                <button id="start-record" class="btn btn-secondary">开始录音</button>
+                <button id="stop-record" class="btn btn-secondary" disabled>停止录音</button>
+                <span id="record-state" class="hint">点击“开始录音”后清晰说出问题</span>
+            </div>
+            <p>语音转文字结果：<span id="voice-text" class="voice-text">—</span></p>
+        </section>
+
+        <section class="card">
+            <h2>3. 输入问题并发送</h2>
+            <div class="text-area">
+                <input type="text" id="user-prompt" placeholder="输入文本问题（可结合图片/语音），例如：右下角小字写的是什么">
+                <button id="send-btn" class="btn btn-primary">发送请求</button>
+            </div>
+            <div class="row">
+                <label class="agent-toggle">
+                    <input type="checkbox" id="agent-mode">
+                    视觉 Agent 模式（自动裁剪放大 / 网格定位 / 增强）
+                </label>
+            </div>
+            <div class="row">
+                <button id="async-btn" class="btn btn-ghost">异步分析（演示）</button>
+                <span id="async-state" class="hint">异步接口：提交后轮询 processing → completed</span>
+            </div>
+        </section>
+
+        <section class="card response-area">
+            <h3>AI 响应</h3>
+            <div id="error-box" class="error-box" hidden></div>
+            <div id="agent-trace" class="agent-trace" hidden></div>
+            <div id="ai-response" class="ai-response">等待发送请求…</div>
+            <p id="meta" class="meta"></p>
+        </section>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

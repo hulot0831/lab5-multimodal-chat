@@ -1,0 +1,17 @@
+# Web 框架
+flask==2.3.3
+flask-cors==4.0.0
+# 图片处理
+Pillow==10.1.0
+# 语音识别（基于 Whisper）
+openai-whisper==20231117
+ffmpeg-python==0.2.0  # 依赖 ffmpeg；本机未安装系统 ffmpeg 时由 imageio-ffmpeg 提供
+# 大模型推理：llama.cpp 以独立进程运行，通过 HTTP API 调用
+# 工具类
+requests==2.31.0
+pytest==7.4.3
+python-dotenv==1.0.0
+# 测试脚本依赖
+psutil==5.9.8
+# 本机无 Homebrew，使用其自带的 ffmpeg 二进制（macOS 适配）
+imageio-ffmpeg==0.6.0

@@ -1,0 +1,34 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "image": "test_sign.jpg",
+      "question": "图片右下角小字写的是什么？",
+      "expected": "电话：021-6888 1234"
+    },
+    {
+      "id": 2,
+      "image": "test_dashboard.jpg",
+      "question": "图中有几个红色小按钮？",
+      "expected": "6"
+    },
+    {
+      "id": 3,
+      "image": "test_sign.jpg",
+      "question": "招牌上的电话号码是多少？",
+      "expected": "021-6888 1234"
+    },
+    {
+      "id": 4,
+      "image": "test_dashboard.jpg",
+      "question": "左侧第二个物体的颜色？",
+      "expected": "蓝色"
+    },
+    {
+      "id": 5,
+      "image": "test_label.jpg",
+      "question": "表格中序号3那一行的检测值是多少？",
+      "expected": "47.6"
+    }
+  ]
+}

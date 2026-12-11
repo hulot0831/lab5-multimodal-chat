@@ -1,0 +1,37 @@
+[
+  {
+    "case": "无图片+无文本",
+    "expected": "请输入文本或上传图片",
+    "http": 400,
+    "body": "{\"error\": \"请输入文本或上传图片\"}",
+    "pass": true
+  },
+  {
+    "case": "上传非图片文件",
+    "expected": "仅支持JPG/PNG格式图片",
+    "http": 400,
+    "body": "{\"error\": \"仅支持JPG/PNG格式图片\"}",
+    "pass": true
+  },
+  {
+    "case": "图片超过10MB",
+    "expected": "图片大小限制10MB",
+    "http": 400,
+    "body": "{\"error\": \"图片大小限制10MB\"}",
+    "pass": true
+  },
+  {
+    "case": "非法尺寸选项",
+    "expected": "不支持的图片尺寸",
+    "http": 400,
+    "body": "{\"error\": \"不支持的图片尺寸，请选择 tiny/small/medium/large\"}",
+    "pass": true
+  },
+  {
+    "case": "语音接口无音频",
+    "expected": "未收到音频数据",
+    "http": 400,
+    "body": "{\"error\": \"未收到音频数据\"}",
+    "pass": true
+  }
+]

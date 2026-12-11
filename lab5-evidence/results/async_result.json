@@ -1,0 +1,11 @@
+{
+  "task_id": "acc3f7ba-389e-46df-8c6f-71938320f0bb",
+  "states": [
+    "processing",
+    "completed"
+  ],
+  "final_status": "completed",
+  "elapsed": 29.44,
+  "result_chars": 851,
+  "pass": true
+}

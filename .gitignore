@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# 模型文件（太大，需自行下载）
+*.gguf
+*.bin
+models/
+
+# 日志
+*.log
+*.tmp
+pip_install.log
+
+# 实验报告（单独提交）
+*.docx
+*.pdf
+*.pptx
+
+# macOS
+._*
